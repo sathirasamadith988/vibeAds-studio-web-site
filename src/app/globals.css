@@ -2,25 +2,206 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #0f172a;
+  --surface: #f8fafc;
+  --surface-elevated: #ffffff;
+  --accent-red: #dc2626;
+  --accent-rose: #ef4444;
+  --accent-crimson: #991b1b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-red-primary: var(--accent-red);
+  --color-rose-vibrant: var(--accent-rose);
+  --color-crimson-deep: var(--accent-crimson);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Subtle architectural grid texture */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(220, 38, 38, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 38, 38, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Bold red gradient text utility */
+.text-gradient-brand {
+  background: linear-gradient(135deg, #dc2626 0%, #ef4444 50%, #991b1b 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Crisp light glassmorphic surface utility */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8fafc;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #dc2626;
+}
+
+/* Hero headline power off/on neon animation */
+@keyframes word-power-toggle {
+  0%,
+  12% {
+    opacity: 0.18;
+  }
+  16% {
+    opacity: 0.72;
+  }
+  19% {
+    opacity: 0.25;
+  }
+  24%,
+  74% {
+    opacity: 1;
+  }
+  84%,
+  100% {
+    opacity: 0.18;
+  }
+}
+
+@keyframes neon-power-toggle {
+  0%,
+  16% {
+    opacity: 0.16;
+    filter: grayscale(85%) drop-shadow(0 0 0 rgba(220, 38, 38, 0));
+  }
+  20% {
+    opacity: 0.85;
+    filter: grayscale(10%) drop-shadow(0 4px 14px rgba(220, 38, 38, 0.28));
+  }
+  23% {
+    opacity: 0.22;
+    filter: grayscale(75%) drop-shadow(0 0 0 rgba(220, 38, 38, 0));
+  }
+  28%,
+  74% {
+    opacity: 1;
+    filter: grayscale(0%) drop-shadow(0 8px 26px rgba(220, 38, 38, 0.36));
+  }
+  84%,
+  100% {
+    opacity: 0.16;
+    filter: grayscale(85%) drop-shadow(0 0 0 rgba(220, 38, 38, 0));
+  }
+}
+
+.animate-word-toggle {
+  animation: word-power-toggle 4.4s infinite ease-in-out;
+}
+
+.animate-neon-toggle {
+  animation: neon-power-toggle 4.4s infinite ease-in-out;
+}
+
+/* Clean one-way left-to-right color shade sweep for Hero CTA */
+@keyframes button-shade-ltr {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    transform: translateX(220%);
+    opacity: 1;
+  }
+  71%,
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes button-popup-shake {
+  0%,
+  36%,
+  76%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+  42% {
+    transform: scale(1.05) rotate(0deg);
+  }
+  48% {
+    transform: scale(1.05) rotate(-1.8deg);
+  }
+  54% {
+    transform: scale(1.05) rotate(1.8deg);
+  }
+  60% {
+    transform: scale(1.04) rotate(-1.2deg);
+  }
+  66% {
+    transform: scale(1.03) rotate(1deg);
+  }
+}
+
+.btn-hand-swipe {
+  background: linear-gradient(90deg, #b91c1c 0%, #dc2626 100%);
+  animation: button-popup-shake 3.2s ease-in-out infinite;
+}
+
+.btn-hand-swipe:hover {
+  animation: none;
+  transform: scale(1.05);
+}
+
+.btn-shade-sweep {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 63, 94, 0.55) 30%,
+    rgba(255, 228, 230, 0.42) 50%,
+    rgba(244, 63, 94, 0.55) 70%,
+    transparent 100%
+  );
+  animation: button-shade-ltr 2.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-word-toggle,
+  .animate-neon-toggle,
+  .btn-hand-swipe,
+  .btn-shade-sweep {
+    animation: none;
+    opacity: 1;
+    filter: none;
+  }
 }
