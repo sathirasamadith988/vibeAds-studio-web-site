@@ -42,7 +42,7 @@ export default function Hero() {
         </div>
 
         {/* Main Headline */}
-        <h1 className="mt-8 font-[family-name:var(--font-jakarta)] text-5xl font-extrabold tracking-tight text-slate-950 sm:text-7xl md:text-8xl lg:text-[6.25rem] xl:text-[7.25rem] leading-[1.03]">
+        <h1 className="mt-8 font-[family-name:var(--font-jakarta)] text-[clamp(2.25rem,11vw,3rem)] font-extrabold tracking-tight text-slate-950 sm:text-7xl md:text-8xl lg:text-[6.25rem] xl:text-[7.25rem] leading-[1.03]">
           <span className="animate-word-toggle inline-block">
             Designing for a
           </span>{" "}
